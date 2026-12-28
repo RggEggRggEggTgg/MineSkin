@@ -4,7 +4,7 @@ function matFor(rect,source,outer,part){
  const c=document.createElement('canvas');c.width=rect[2];c.height=rect[3];
  const tex=new THREE.CanvasTexture(c);tex.magFilter=THREE.NearestFilter;tex.minFilter=THREE.NearestFilter;tex.generateMipmaps=false;
  const mat=new THREE.MeshBasicMaterial({map:tex,transparent:true,alphaTest:.01,depthWrite:!outer});
- faces.push({c,tex,rect,source,part});return mat;
+ faces.push({c,tex,rect,outer,part});return mat;
 }
 function cube(name,w,h,d,x,y,z,uv,outer){
  const mats=uv.map(r=>matFor(r,outer?window._skinOver:window._skinBase,outer,name));
@@ -55,7 +55,7 @@ function init(){
 window.MineSkin3D={update:function(base,over,hidden){
  if(!window.THREE)return;if(!scene)init();
  window._skinBase=base;window._skinOver=over;
- faces.forEach(f=>{const src=f.source===window._skinOver?over:base,ctx=f.c.getContext('2d');ctx.clearRect(0,0,f.c.width,f.c.height);ctx.imageSmoothingEnabled=false;ctx.drawImage(src,f.rect[0],f.rect[1],f.rect[2],f.rect[3],0,0,f.c.width,f.c.height);f.tex.needsUpdate=true});
- groups.forEach(g=>g.visible=!hidden[g.userData.part]);renderer.render(scene,camera);
+ faces.forEach(f=>{const src=f.outer?over:base,ctx=f.c.getContext('2d');ctx.clearRect(0,0,f.c.width,f.c.height);ctx.imageSmoothingEnabled=false;ctx.drawImage(src,f.rect[0],f.rect[1],f.rect[2],f.rect[3],0,0,f.c.width,f.c.height);f.tex.needsUpdate=true});
+ groups.forEach(g=>{const faded=!!hidden[g.userData.part];g.children.forEach(mesh=>mesh.material.forEach(m=>{m.opacity=faded?.2:1;m.transparent=true}))});renderer.render(scene,camera);
 }};
 })();
