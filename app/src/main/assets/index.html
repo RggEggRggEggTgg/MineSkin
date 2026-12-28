@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#0c101b"><title>MineSkin</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0c101b;color:#edf3ff;font-family:Arial,sans-serif;overscroll-behavior:none}button{border:0;color:inherit;font:inherit;cursor:pointer;touch-action:manipulation}.app{max-width:900px;margin:auto;min-height:100dvh;padding:14px}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}.brand{font-size:22px;font-weight:900;letter-spacing:1px}.brand span{color:#31d6ed}.sub{font-size:11px;color:#8c9bb5;margin-top:3px}.save{background:linear-gradient(135deg,#16c9dd,#5477ff);padding:11px 18px;border-radius:12px;font-weight:800;color:#06121d}.panel{background:#151d2d;border:1px solid #26334b;border-radius:17px;padding:12px;margin-bottom:12px}.welcome{position:fixed;inset:0;background:#0c101b;z-index:10;display:flex;align-items:center;justify-content:center;padding:20px}.welcome-card{width:min(420px,100%);background:#151d2d;border:1px solid #2c3a54;border-radius:24px;padding:24px;text-align:center}.logo{font-size:50px;margin-bottom:10px}.welcome h1{margin:0 0 8px;font-size:27px}.welcome p{color:#9cabc4;font-size:13px;line-height:1.5}.bigbtn{display:block;width:100%;padding:15px;border-radius:13px;margin-top:12px;background:#263650;font-weight:800}.bigbtn.primary{background:linear-gradient(110deg,#11bcd5,#586dff)}.file{display:none}.work{display:none}.section-head{display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:800;margin-bottom:10px}.muted{font-size:11px;color:#91a1bb;font-weight:500}.preview-wrap{display:flex;justify-content:center;align-items:center;min-height:215px;background:radial-gradient(ellipse,#25334a,#111827);border-radius:12px;position:relative;overflow:hidden}.preview-wrap canvas{width:190px;height:205px;image-rendering:pixelated;touch-action:pan-y}.limb-hint{position:absolute;right:9px;top:9px;color:#8d9db7;font-size:10px}.limbs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:9px}.limbs button,.tool,.setting,.layer{background:#202b40;border:1px solid #34445f;border-radius:10px;padding:9px 5px;font-size:11px;font-weight:700}.limbs button.off{opacity:.45;border-style:dashed;background:#111827}.limbs button.active{border-color:#26d7e9;color:#49e2f0}.editor-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.layers{display:flex;gap:6px}.layer.active,.tool.active{background:#174d62;border-color:#22d2e8;color:#70efff}.canvas-scroll{overflow:auto;display:flex;justify-content:center;align-items:center;background:#0d1421;border-radius:12px;padding:10px;min-height:250px;touch-action:pan-x pan-y}.canvas-scroll canvas{width:min(100%,384px);height:auto;aspect-ratio:1;image-rendering:pixelated;touch-action:none;border:1px solid #61718c}.tools{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}.tool{padding:11px 3px}.tool b{display:block;font-size:18px;margin-bottom:3px}.settings{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}.setting{padding:10px 3px}.setting b{display:block;font-size:17px;margin-bottom:3px}.setting small{color:#9eacc3;font-size:10px}.sizeval{color:#4be4f0}.palette-row{display:flex;align-items:center;gap:10px;margin-top:10px}.swatch{width:34px;height:34px;border:2px solid #fff;border-radius:9px;background:#25c7e8}.hex{font-size:12px;color:#a9b7ce}.color-pop{display:none;background:#101827;border:1px solid #34445f;border-radius:14px;padding:10px;margin-top:10px}.color-pop.show{display:block}.color-controls{display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap}.color-controls canvas{touch-action:none}.wheel{width:160px;height:160px}.square{width:160px;height:160px}.color-inputs{display:flex;gap:8px;align-items:center;margin-top:8px}.color-inputs input{min-width:0;width:100%;background:#202b40;border:1px solid #34445f;color:white;padding:9px;border-radius:8px}.hint{color:#8393ad;font-size:10px;line-height:1.4;margin-top:8px}.status{font-size:11px;color:#69dce9;margin-top:8px;min-height:14px}.footer{color:#697994;text-align:center;font-size:10px;padding:8px}
+@media(min-width:700px){.layout{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}.panel{margin-bottom:0}.canvas-scroll canvas{width:100%;max-width:420px}}
+</style></head><body>
+<div class="welcome" id="welcome"><div class="welcome-card"><div class="logo">🧊</div><h1>Mine<span style="color:#35d8ec">Skin</span></h1><p>Create a brand-new Minecraft skin or import a PNG skin from your phone. Your canvas starts at the classic 64×64 skin size.</p><button class="bigbtn primary" id="newBtn">＋ Create new skin</button><button class="bigbtn" id="loadBtn">▧ Load existing PNG skin</button><input class="file" id="fileInput" type="file" accept="image/png,image/*"></div></div>
+<div class="app work" id="work">
+<header class="top"><div><div class="brand">MINE<span>SKIN</span></div><div class="sub">PIXEL SKIN STUDIO · 64 × 64</div></div><button class="save" id="saveBtn">↓ SAVE PNG</button></header>
+<div class="layout">
+<section class="panel"><div class="section-head"><span>AVATAR PREVIEW</span><span class="muted">Tap a limb to hide / show</span></div><div class="preview-wrap"><span class="limb-hint">LIVE PREVIEW</span><canvas id="preview" width="190" height="205"></canvas></div><div class="limbs" id="limbs">
+<button data-limb="head">HEAD</button><button data-limb="body">BODY</button><button data-limb="leftArm">L ARM</button><button data-limb="rightArm">R ARM</button><button data-limb="leftLeg">L LEG</button><button data-limb="rightLeg">R LEG</button><button data-limb="all">SHOW ALL</button><button data-limb="reset">RESET</button>
+</div><div class="hint">Hidden parts become translucent in the preview and are protected from painting on the matching editor regions. Toggle them again to restore editing.</div></section>
+<section class="panel"><div class="editor-head"><div class="section-head" style="margin:0">SKIN TEXTURE <span class="muted">· pixel grid</span></div><div class="layers"><button class="layer active" data-layer="base">BODY</button><button class="layer" data-layer="overlay">OVERLAY</button></div></div>
+<div class="canvas-scroll"><canvas id="skin" width="512" height="512"></canvas></div>
+<div class="tools"><button class="tool active" data-tool="pencil"><b>✎</b>PENCIL</button><button class="tool" data-tool="eraser"><b>⌫</b>ERASER</button><button class="tool" data-tool="picker"><b>⌖</b>PICKER</button><button class="tool" data-tool="fill"><b>▨</b>FILL</button></div>
+<div class="settings"><button class="setting" id="sizeDown"><b>－</b><small>SIZE −</small></button><button class="setting"><b class="sizeval" id="sizeValue">1×1</b><small>BRUSH SIZE</small></button><button class="setting" id="sizeUp"><b>＋</b><small>SIZE +</small></button><button class="setting" id="colorToggle"><b>◉</b><small>COLOR WHEEL</small></button></div>
+<div class="palette-row"><div class="swatch" id="swatch"></div><div><div style="font-size:12px;font-weight:800">Selected color</div><div class="hex" id="hex">#25C7E8</div></div><div style="flex:1"></div><button class="setting" id="eyedrop">PICK COLOR</button></div>
+<div class="color-pop" id="colorPop"><div class="color-controls"><canvas class="wheel" id="wheel" width="160" height="160"></canvas><canvas class="square" id="square" width="160" height="160"></canvas></div><div class="color-inputs"><input id="hexInput" value="#25C7E8" maxlength="7" aria-label="Hex color"><input id="nativeColor" type="color" value="#25c7e8" style="width:48px;height:36px;padding:2px"></div><div class="hint">Choose a hue on the ring, then pick saturation and brightness in the square.</div></div>
+<div class="status" id="status">Ready · Pencil selected</div><div class="hint">The grid shows individual pixels. Flood fill only changes the connected area with the same starting color. The overlay is a separate transparent layer.</div>
+</section></div><div class="footer">MineSkin · Made for touch screens</div></div>
+<script>
+(()=>{
+const $=id=>document.getElementById(id), N=64;
+const base=document.createElement('canvas'), over=document.createElement('canvas');base.width=base.height=over.width=over.height=N;
+const bc=base.getContext('2d',{willReadFrequently:true}),oc=over.getContext('2d',{willReadFrequently:true});
+let layer='base',tool='pencil',brush=1,color='#25c7e8',hue=190,sat=82,val=91,drawing=false,last=null;
+const hidden={head:false,body:false,leftArm:false,rightArm:false,leftLeg:false,rightLeg:false};
+const skin=$('skin'),ctx=skin.getContext('2d'),preview=$('preview'),pc=preview.getContext('2d');
+function setStatus(s){$('status').textContent=s}
+function current(){return layer==='base'?bc:oc}
+function hexToRgb(h){return [parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)]}
+function rgbHex(r,g,b){return '#'+[r,g,b].map(v=>Math.round(v).toString(16).padStart(2,'0')).join('').toUpperCase()}
+function hsv(h,s,v){s/=100;v/=100;let c=v*s,x=c*(1-Math.abs((h/60)%2-1)),m=v-c,r=0,g=0,b=0;if(h<60){r=c;g=x}else if(h<120){r=x;g=c}else if(h<180){g=c;b=x}else if(h<240){g=x;b=c}else if(h<300){r=x;b=c}else{r=c;b=x}return rgbHex((r+m)*255,(g+m)*255,(b+m)*255)}
+function setColor(c){color=c.toUpperCase();$('swatch').style.background=color;$('hex').textContent=color;$('hexInput').value=color;$('nativeColor').value=color;let [r,g,b]=hexToRgb(color);let max=Math.max(r,g,b)/255,min=Math.min(r,g,b)/255,d=max-min;val=max*100;sat=max===0?0:d/max*100;if(d===0)hue=0;else if(max===r/255)hue=60*(((g-b)/255/d)%6);else if(max===g/255)hue=60*((b-r)/255/d+2);else hue=60*((r-g)/255/d+4);if(hue<0)hue+=360;drawSquare()}
+function region(x,y){
+ if(y<16&&x<32)return 'head';
+ if(y>=16&&y<32&&x>=16&&x<40)return 'body';
+ if(y>=16&&y<32&&x>=40)return 'rightArm';
+ if(y>=32&&y<48&&x<16)return 'leftArm';
+ if(y>=32&&y<48&&x>=16&&x<32)return 'leftLeg';
+ if(y>=32&&y<48&&x>=32&&x<48)return 'rightLeg';
+ if(y>=48&&x>=48)return 'rightArm';
+ return null;
+}
+function allowed(x,y){let p=region(x,y);return !p||!hidden[p]}
+function draw(){
+ ctx.clearRect(0,0,512,512);ctx.imageSmoothingEnabled=false;ctx.drawImage(base,0,0,512,512);ctx.globalAlpha=1;ctx.drawImage(over,0,0,512,512);
+ // Grid
+ ctx.save();ctx.strokeStyle='rgba(10,20,34,.32)';ctx.lineWidth=1;
+ for(let i=0;i<=64;i++){let p=i*8+.5;ctx.beginPath();ctx.moveTo(p,0);ctx.lineTo(p,512);ctx.stroke();ctx.beginPath();ctx.moveTo(0,p);ctx.lineTo(512,p);ctx.stroke()}
+ ctx.restore();
+ // UV layout markers
+ ctx.save();ctx.font='9px Arial';ctx.textAlign='center';ctx.fillStyle='rgba(255,255,255,.5)';
+ [['HEAD',16,8],['BODY',28,24],['R ARM',52,24],['L ARM',8,40],['L LEG',24,40],['R LEG',40,40]].forEach(([t,x,y])=>{if(!hidden[({HEAD:'head',BODY:'body','R ARM':'rightArm','L ARM':'leftArm','L LEG':'leftLeg','R LEG':'rightLeg'})[t]])ctx.fillText(t,x*8,y*8)});
+ // Hidden UV regions tinted
+ ctx.fillStyle='rgba(120,145,180,.35)';Object.keys(hidden).forEach(k=>{if(!hidden[k])return;let boxes={head:[0,0,32,16],body:[16,16,24,16],rightArm:[40,16,16,16],leftArm:[0,32,16,16],leftLeg:[16,32,16,16],rightLeg:[32,32,16,16]};let b=boxes[k];ctx.fillRect(b[0]*8,b[1]*8,b[2]*8,b[3]*8)});
+}
+function fillAt(x,y){
+ let c=current(),img=c.getImageData(0,0,64,64),d=img.data,idx=(y*64+x)*4,target=[d[idx],d[idx+1],d[idx+2],d[idx+3]],rep=tool==='eraser'?[0,0,0,0]:[...hexToRgb(color),255];if(target.every((v,i)=>v===rep[i]))return;
+ let stack=[[x,y]],seen=new Uint8Array(4096);while(stack.length){let [a,b]=stack.pop();if(a<0||b<0||a>=64||b>=64)continue;let p=b*64+a;if(seen[p]||!allowed(a,b))continue;seen[p]=1;let q=p*4;if(d[q]!==target[0]||d[q+1]!==target[1]||d[q+2]!==target[2]||d[q+3]!==target[3])continue;d.set(rep,q);stack.push([a+1,b],[a-1,b],[a,b+1],[a,b-1])}c.putImageData(img,0,0);draw();renderPreview();setStatus('Filled connected region')}
+function paint(x,y){
+ if(!allowed(x,y)){setStatus('That limb is hidden · toggle it to paint');return}
+ if(tool==='picker'){let d=current().getImageData(x,y,1,1).data;if(d[3])setColor(rgbHex(d[0],d[1],d[2]));setTool('pencil');setStatus('Color picked');return}
+ if(tool==='fill'){fillAt(x,y);return}
+ let c=current();for(let yy=0;yy<brush;yy++)for(let xx=0;xx<brush;xx++){let px=x+xx,py=y+yy;if(px>=64||py>=64||!allowed(px,py))continue;c.fillStyle=tool==='eraser'?'rgba(0,0,0,0)':color;if(tool==='eraser')c.clearRect(px,py,1,1);else c.fillRect(px,py,1,1)}
+ draw();renderPreview()
+}
+function setTool(t){tool=t;document.querySelectorAll('[data-tool]').forEach(b=>b.classList.toggle('active',b.dataset.tool===t));setStatus(t[0].toUpperCase()+t.slice(1)+' selected')}
+function coords(e){let r=skin.getBoundingClientRect();return [Math.max(0,Math.min(63,Math.floor((e.clientX-r.left)/r.width*64))),Math.max(0,Math.min(63,Math.floor((e.clientY-r.top)/r.height*64)))]}
+skin.addEventListener('pointerdown',e=>{e.preventDefault();skin.setPointerCapture(e.pointerId);drawing=true;let [x,y]=coords(e);paint(x,y);last=[x,y]});
+skin.addEventListener('pointermove',e=>{if(!drawing||tool==='fill'||tool==='picker')return;let [x,y]=coords(e);if(!last||x!==last[0]||y!==last[1]){paint(x,y);last=[x,y]}});
+skin.addEventListener('pointerup',()=>{drawing=false;last=null});skin.addEventListener('pointercancel',()=>{drawing=false;last=null});
+document.querySelectorAll('[data-tool]').forEach(b=>b.onclick=()=>setTool(b.dataset.tool));
+document.querySelectorAll('[data-layer]').forEach(b=>b.onclick=()=>{layer=b.dataset.layer;document.querySelectorAll('[data-layer]').forEach(x=>x.classList.toggle('active',x===b));draw();setStatus(layer==='base'?'Editing body layer':'Editing transparent overlay')});
+$('sizeUp').onclick=()=>{brush=Math.min(12,brush+1);$('sizeValue').textContent=brush+'×'+brush};
+$('sizeDown').onclick=()=>{brush=Math.max(1,brush-1);$('sizeValue').textContent=brush+'×'+brush};
+$('colorToggle').onclick=()=>$('colorPop').classList.toggle('show');
+$('eyedrop').onclick=()=>setTool('picker');
+$('hexInput').onchange=e=>{if(/^#[0-9a-fA-F]{6}$/.test(e.target.value))setColor(e.target.value);else setStatus('Enter a valid 6-digit hex color')};
+$('nativeColor').oninput=e=>setColor(e.target.value);
+function drawWheel(){let c=$('wheel').getContext('2d'),im=c.createImageData(160,160);for(let y=0;y<160;y++)for(let x=0;x<160;x++){let dx=x-80,dy=y-80,r=Math.hypot(dx,dy),i=(y*160+x)*4;if(r>55&&r<78){let h=(Math.atan2(dy,dx)*180/Math.PI+360)%360,co=hexToRgb(hsv(h,100,100));im.data.set([...co,255],i)}}c.putImageData(im,0,0);c.strokeStyle='white';c.lineWidth=2;let a=hue*Math.PI/180;c.beginPath();c.arc(80+66*Math.cos(a),80+66*Math.sin(a),5,0,Math.PI*2);c.stroke()}
+function drawSquare(){let c=$('square').getContext('2d'),im=c.createImageData(160,160);for(let y=0;y<160;y++)for(let x=0;x<160;x++){let co=hexToRgb(hsv(hue,x/159*100,100-y/159*100)),i=(y*160+x)*4;im.data.set([...co,255],i)}c.putImageData(im,0,0);c.strokeStyle='white';c.lineWidth=2;c.beginPath();c.arc(sat/100*159,(100-val)/100*159,5,0,Math.PI*2);c.stroke()}
+function wheelPick(e){let r=$('wheel').getBoundingClientRect(),x=(e.clientX-r.left)/r.width*160-80,y=(e.clientY-r.top)/r.height*160-80;if(Math.hypot(x,y)<80){hue=(Math.atan2(y,x)*180/Math.PI+360)%360;drawWheel();setColor(hsv(hue,sat,val))}}
+function squarePick(e){let r=$('square').getBoundingClientRect();sat=Math.max(0,Math.min(100,(e.clientX-r.left)/r.width*100));val=100-Math.max(0,Math.min(100,(e.clientY-r.top)/r.height*100));setColor(hsv(hue,sat,val))}
+$('wheel').addEventListener('pointerdown',e=>{wheelPick(e);$('wheel').setPointerCapture(e.pointerId)});$('wheel').addEventListener('pointermove',e=>{if(e.buttons)wheelPick(e)});
+$('square').addEventListener('pointerdown',e=>{squarePick(e);$('square').setPointerCapture(e.pointerId)});$('square').addEventListener('pointermove',e=>{if(e.buttons)squarePick(e)});
+function renderPreview(){
+ pc.clearRect(0,0,190,205);pc.imageSmoothingEnabled=false;
+ const parts=[['head',66,12,58,58,[0,0,32,16]],['body',68,72,54,64,[16,16,24,16]],['leftArm',43,75,24,62,[0,32,16,16]],['rightArm',123,75,24,62,[40,16,16,16]],['leftLeg',68,136,25,60,[16,32,16,16]],['rightLeg',96,136,25,60,[32,32,16,16]]];
+ parts.forEach(([name,x,y,w,h,s])=>{pc.save();if(hidden[name])pc.globalAlpha=.18;let c=document.createElement('canvas');c.width=s[2];c.height=s[3];let cc=c.getContext('2d');cc.imageSmoothingEnabled=false;cc.drawImage(base,s[0],s[1],s[2],s[3],0,0,s[2],s[3]);cc.drawImage(over,s[0],s[1],s[2],s[3],0,0,s[2],s[3]);pc.drawImage(c,x,y,w,h);pc.strokeStyle=hidden[name]?'#7f8da5':'#111827';pc.lineWidth=1;pc.strokeRect(x+.5,y+.5,w-1,h-1);pc.restore()});
+}
+document.querySelectorAll('[data-limb]').forEach(b=>b.onclick=()=>{let k=b.dataset.limb;if(k==='all'||k==='reset'){Object.keys(hidden).forEach(x=>hidden[x]=false)}else hidden[k]=!hidden[k];document.querySelectorAll('[data-limb]').forEach(x=>x.classList.toggle('off',!!hidden[x.dataset.limb]));draw();renderPreview();setStatus(k==='all'||k==='reset'?'All limbs visible':k+' '+(hidden[k]?'hidden':'visible'))});
+function blank(){bc.clearRect(0,0,64,64);oc.clearRect(0,0,64,64);layer='base';document.querySelectorAll('[data-layer]').forEach(x=>x.classList.toggle('active',x.dataset.layer==='base'));Object.keys(hidden).forEach(x=>hidden[x]=false);document.querySelectorAll('[data-limb]').forEach(x=>x.classList.remove('off'));draw();renderPreview();$('welcome').style.display='none';$('work').style.display='block';setStatus('New 64×64 skin created')}
+$('newBtn').onclick=blank;$('loadBtn').onclick=()=>$('fileInput').click();
+$('fileInput').onchange=e=>{let f=e.target.files[0];if(!f)return;let url=URL.createObjectURL(f),im=new Image();im.onload=()=>{blank();bc.clearRect(0,0,64,64);bc.drawImage(im,0,0,64,64);draw();renderPreview();setStatus('Imported '+f.name+' · resized to 64×64');URL.revokeObjectURL(url)};im.onerror=()=>setStatus('Could not read image');im.src=url};
+$('saveBtn').onclick=()=>{let out=document.createElement('canvas');out.width=out.height=64;let c=out.getContext('2d');c.drawImage(base,0,0);c.drawImage(over,0,0);let data=out.toDataURL('image/png').split(',')[1];let name='MineSkin_'+new Date().toISOString().replace(/[:.]/g,'-').slice(0,19);if(window.Android&&Android.saveSkin){Android.saveSkin(data,name)}else{let a=document.createElement('a');a.href=out.toDataURL('image/png');a.download=name+'.png';a.click()}setStatus('Skin exported as 64×64 PNG')};
+drawWheel();setColor(color);draw();renderPreview();
+})();
+</script></body></html>
