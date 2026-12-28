@@ -58,7 +58,10 @@ function draw(){
 }
 function fillAt(x,y){
  let c=current(),img=c.getImageData(0,0,64,64),d=img.data,idx=(y*64+x)*4,target=[d[idx],d[idx+1],d[idx+2],d[idx+3]],rep=tool==='eraser'?[0,0,0,0]:[...hexToRgb(color),255];if(target.every((v,i)=>v===rep[i]))return;
- let stack=[[x,y]],seen=new Uint8Array(4096);while(stack.length){let [a,b]=stack.pop();if(a<0||b<0||a>=64||b>=64)continue;let p=b*64+a;if(seen[p]||!allowed(a,b))continue;seen[p]=1;let q=p*4;if(d[q]!==target[0]||d[q+1]!==target[1]||d[q+2]!==target[2]||d[q+3]!==target[3])continue;d.set(rep,q);stack.push([a+1,b],[a-1,b],[a,b+1],[a,b-1])}c.putImageData(img,0,0);draw();renderPreview();setStatus('Filled connected region')}
+ // Constrain each flood fill to its UV part; unlabelled texture areas are limited to one 8x8 tile.
+ const part=region(x,y),bounds={head:[0,0,32,16],body:[16,16,24,16],rightArm:[40,16,16,16],leftArm:[0,32,16,16],leftLeg:[16,32,16,16],rightLeg:[32,32,16,16]};
+ const box=bounds[part]||[Math.floor(x/8)*8,Math.floor(y/8)*8,8,8],minX=box[0],minY=box[1],maxX=minX+box[2],maxY=minY+box[3];
+ let stack=[[x,y]],seen=new Uint8Array(4096);while(stack.length){let [a,b]=stack.pop();if(a<minX||b<minY||a>=maxX||b>=maxY)continue;let p=b*64+a;if(seen[p]||!allowed(a,b))continue;seen[p]=1;let q=p*4;if(d[q]!==target[0]||d[q+1]!==target[1]||d[q+2]!==target[2]||d[q+3]!==target[3])continue;d.set(rep,q);stack.push([a+1,b],[a-1,b],[a,b+1],[a,b-1])}c.putImageData(img,0,0);draw();renderPreview();setStatus('Filled connected area inside this UV part')}
 function paint(x,y){
  if(!allowed(x,y)){setStatus('That limb is hidden · toggle it to paint');return}
  if(tool==='picker'){let d=current().getImageData(x,y,1,1).data;if(d[3])setColor(rgbHex(d[0],d[1],d[2]));setTool('pencil');setStatus('Color picked');return}
