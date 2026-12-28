@@ -1,7 +1,7 @@
 plugins { id 'com.android.application' }
 
 android {
-    namespace 'com.rggegg.mine skin'.replace(" ", "")
+    namespace 'com.rggegg.mineskin'
     compileSdk 35
 
     defaultConfig {
