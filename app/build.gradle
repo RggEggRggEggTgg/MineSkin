@@ -1,0 +1,14 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'com.rggegg.mine skin'.replace(" ", "")
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'com.rggegg.mineskin'
+        minSdk 26
+        targetSdk 28
+        versionCode 1
+        versionName '1.0'
+    }
+}
